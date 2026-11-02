@@ -548,14 +548,69 @@
     margin-bottom: 3rem;
   }
 
-  /* Donation Section Layout */
-  .donation-container {
+  /* Campaign cards: one boxed block per fundraising campaign so donors can tell
+     which fund each widget gives to. Top border color distinguishes the two. */
+  .campaign {
+    max-width: 1000px;
+    margin: 0 auto 3rem;
+    background: var(--warm-white);
+    border: 1px solid var(--sand);
+    border-top: 4px solid var(--sea-mid);
+    border-radius: 8px;
+    padding: 2.5rem;
+    text-align: left;
+    scroll-margin-top: 6rem; /* keep anchor jumps (#give-endowment, #adopt-a-puffin) clear of the sticky header */
+  }
+
+  .campaign--puffin { border-top-color: var(--accent); }
+
+  .campaign-header { margin-bottom: 2rem; }
+
+  .campaign-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--sea-light);
+    margin-bottom: 0.5rem;
+  }
+
+  .campaign--puffin .campaign-eyebrow { color: var(--accent); }
+
+  .campaign h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: clamp(1.6rem, 3vw, 2rem);
+    color: var(--sea-deep);
+    line-height: 1.25;
+  }
+
+  .campaign-body {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-    max-width: 1000px;
-    margin: 0 auto;
-    align-items: center;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .campaign-image {
+    display: block;
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(26, 42, 46, 0.1);
+  }
+
+  .campaign-text p {
+    font-size: 0.95rem;
+    color: #4a5a5e;
+    line-height: 1.7;
+    margin-top: 1rem;
+  }
+
+  .campaign-text .image-caption {
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
   }
 
   /* Infinite Giving Widget Styling */
@@ -567,20 +622,6 @@
     border: 1px solid var(--foam);
   }
 
-  .puffin-image-container {
-    text-align: center;
-  }
-
-  .puffin-image {
-    width: 100%;
-    max-width: 400px;
-    height: 300px;
-    object-fit: cover;
-    border-radius: 8px;
-    box-shadow: 0 4px 20px rgba(26, 42, 46, 0.1);
-    margin-bottom: 1rem;
-  }
-
   .image-caption {
     font-size: 0.85rem;
     color: var(--sea-light);
@@ -588,16 +629,8 @@
     margin-top: 0.5rem;
   }
 
-  .puffin-description {
-    font-size: 0.9rem;
-    color: #4a5a5e;
-    line-height: 1.6;
-    margin-top: 1rem;
-    text-align: left;
-  }
-
   .security-note {
-    margin-top: 1.5rem;
+    margin-top: 0;
     font-size: 0.78rem;
     color: #9aaa9e;
     display: flex;
@@ -666,14 +699,14 @@
       gap: 2.5rem;
     }
 
-    .donation-container {
+    .campaign { padding: 1.5rem; }
+
+    .campaign-body {
       grid-template-columns: 1fr;
       gap: 2rem;
     }
 
-    .puffin-description {
-      text-align: center;
-    }
+    .campaign-image { height: 240px; }
 
     .hero { min-height: 80vh; }
 
@@ -798,7 +831,7 @@
     <h1>Help Protect a Living Laboratory <em>in the Gulf of Alaska</em></h1>
     <p class="hero-sub">Middleton Island has been a beacon of seabird science for over four decades. Your support ensures this irreplaceable research continues for generations to come.</p>
     <div class="hero-cta">
-      <a href="#donate">Give to the Endowment</a>
+      <a href="#give-endowment">Give to the Endowment</a>
     </div>
   </div>
 </section>
@@ -912,25 +945,42 @@
 <section class="donate-section" id="donate">
   <p class="section-eyebrow">Support Middleton Island</p>
   <h2>Make a Contribution</h2>
-  <p class="subtitle">Your support helps build the permanent endowment that will sustain this vital research for generations.</p>
+  <p class="subtitle">Choose where your gift goes: build the permanent endowment that sustains Middleton's research for generations, or adopt a tufted puffin for a season.</p>
 
-  <div class="donation-container">
-    <!-- Infinite Giving Gifting Widget -->
-    <div id="ig-widget"></div>
-
-    <!-- Puffin Image -->
-    <div class="puffin-image-container">
-      <img src="media/image-7.jpg" alt="Tufted Puffins on Middleton Island" class="puffin-image">
-      <p class="image-caption">Tufted puffins nesting on Middleton Island</p>
-      <p class="puffin-description">These iconic seabirds are one of the key species studied at Middleton Island. Your donation helps support long-term monitoring that tracks how climate change affects seabird breeding success, forage fish trends, and marine ecosystem health.</p>
-
-      <!-- Adopt a Puffin -->
-      <div style="margin-top: 2rem; background: var(--warm-white); border: 1px solid var(--sand); border-radius: 8px; padding: 1.75rem;">
-        <p style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--sea-light); margin-bottom: 0.5rem;">Fundraising Initiative</p>
-        <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--sea-deep); margin-bottom: 0.75rem; font-weight: 400;">Adopt a Puffin — $150</h3>
-        <p style="font-size: 0.95rem; color: #4a5a5e; line-height: 1.7; margin-bottom: 1.25rem;">Give a tufted puffin a name and follow its season on Middleton Island. Your adoption directly supports nest monitoring, banding, and diet sampling for one breeding pair. You'll receive a certificate of adoption and a seasonal field update from our researchers.</p>
-        <a href="#donate" style="display: inline-block; background: var(--accent); color: white; padding: 0.7rem 1.5rem; border-radius: 4px; text-decoration: none; font-weight: 500; font-size: 0.95rem;">Adopt a Puffin</a>
+  <!-- Campaign 1: Endowment (IG appId CO5PQRRJS) -->
+  <div class="campaign campaign--endowment" id="give-endowment">
+    <div class="campaign-header">
+      <p class="campaign-eyebrow">Permanent Endowment</p>
+      <h3>Sustain Middleton's Seabird Research</h3>
+    </div>
+    <div class="campaign-body">
+      <div class="campaign-text">
+        <img src="media/IMG_20190517_215539918_HDR-scaled.jpg" alt="Seabirds circling the research tower on Middleton Island at sunset" class="campaign-image" loading="lazy">
+        <p class="image-caption">The research tower, a converted Cold War radar tower that now houses nesting kittiwakes</p>
+        <p>Since 1978, researchers on Middleton Island have tracked how seabirds respond to a changing Gulf of Alaska: when they breed, how many chicks they raise, and what fish they bring home to feed them. That unbroken record becomes more valuable with every season added to it.</p>
+        <p>Your gift to the endowment is invested permanently. Each year its earnings help maintain the island's aging facilities and keep the core seabird monitoring program running, independent of any single grant cycle.</p>
       </div>
+      <!-- Infinite Giving Gifting Widget -->
+      <div id="ig-widget"></div>
+    </div>
+  </div>
+
+  <!-- Campaign 2: Adopt a Puffin (IG appId H0OWJJD2S) -->
+  <div class="campaign campaign--puffin" id="adopt-a-puffin">
+    <div class="campaign-header">
+      <p class="campaign-eyebrow">Fundraising Initiative</p>
+      <h3>Adopt a Puffin</h3>
+    </div>
+    <div class="campaign-body">
+      <div class="campaign-text">
+        <img src="media/image-7.jpg" alt="Tufted Puffins on Middleton Island" class="campaign-image" loading="lazy">
+        <p class="image-caption">Tufted puffins nesting on Middleton Island</p>
+        <p>These iconic seabirds are one of the key species studied at Middleton Island. Your donation helps support long-term monitoring that tracks how climate change affects seabird breeding success, forage fish trends, and marine ecosystem health.</p>
+        <p>Give a tufted puffin a name and follow its season on Middleton Island. Your adoption donation directly supports nest monitoring, banding, and diet sampling for one breeding pair. You'll receive a certificate of adoption and a seasonal field update from our researchers. Minimum suggested donation: $150</p>
+      </div>
+      <!-- Loaded in an iframe because the IG embed uses a fixed #ig-widget id and a global
+           window.igSettings; a second copy on this page would collide with the endowment widget. -->
+      <iframe id="puffin-widget-frame" src="adopt-a-puffin-widget.html" title="Adopt a Puffin donation form" loading="lazy" style="display: block; width: 100%; height: 600px; border: 0; background: transparent;"></iframe>
     </div>
   </div>
 
@@ -980,6 +1030,27 @@
     el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
     observer.observe(el);
   });
+
+  // Size the Adopt a Puffin iframe to its content. The IG widget renders async and can
+  // change height (e.g. switching steps), so observe it rather than measuring once.
+  // Same-origin page, so contentDocument is readable; 600px inline height is the fallback.
+  const puffinFrame = document.getElementById('puffin-widget-frame');
+  if (puffinFrame && 'ResizeObserver' in window) {
+    const attachPuffinResize = () => {
+      let doc;
+      try { doc = puffinFrame.contentDocument; } catch (e) { return; }
+      if (!doc || !doc.body) return;
+      // Measure body, not documentElement: documentElement.scrollHeight never drops below
+      // the iframe's current height, so the frame could grow but never shrink.
+      const fit = () => {
+        const h = Math.ceil(doc.body.getBoundingClientRect().height);
+        if (h > 0) puffinFrame.style.height = h + 'px';
+      };
+      new ResizeObserver(fit).observe(doc.body);
+      fit();
+    };
+    puffinFrame.addEventListener('load', attachPuffinResize);
+  }
 
   const donationHeroVideo = document.querySelector('.hero-video');
 

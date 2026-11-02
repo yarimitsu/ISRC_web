@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Embedded in donations.html via iframe; not a standalone page -->
+<meta name="robots" content="noindex, nofollow">
+<title>Adopt a Puffin Donation Widget</title>
+<style>
+  /* The iframe isolates this widget's global igSettings and #ig-widget id
+     from the endowment widget on donations.html. Parent CSS does not reach in here. */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: transparent; }
+  body { font-family: 'Outfit', sans-serif; }
+
+  #ig-widget {
+    padding: 1.25rem;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(26, 42, 46, 0.06);
+    border: 1px solid #c8ddd5;
+  }
+</style>
+</head>
+<body>
+
+<!-- Infinite Giving Gifting Widget: Adopt a Puffin campaign -->
+<div id="ig-widget"></div>
+<script>
+  window.igSettings = { appId: "H0OWJJD2S" }
+</script>
+<script src="https://cdn.infinitegiving.com/widget/production.bundle.js" async></script>
+<!-- End IG Widget -->
+
+</body>
+</html>
