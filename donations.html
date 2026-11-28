@@ -613,6 +613,13 @@
     margin-top: 0.5rem;
   }
 
+  .campaign-text .campaign-share a {
+    color: var(--accent);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .campaign-text .campaign-share a:hover { text-decoration: underline; }
+
   /* Infinite Giving Widget Styling */
   #ig-widget {
     padding: 2rem;
@@ -937,6 +944,8 @@
         <p class="image-caption">Tufted puffins nesting on Middleton Island</p>
         <p>These iconic seabirds are one of the key species studied at Middleton Island. Your donation helps support long-term monitoring that tracks how climate change affects seabird breeding success, forage fish trends, and marine ecosystem health.</p>
         <p>Give a tufted puffin a name and follow its season on Middleton Island. Your adoption donation directly supports nest monitoring, banding, and diet sampling for one breeding pair. You'll receive a certificate of adoption and a seasonal field update from our researchers. Minimum suggested donation: $150</p>
+        <!-- Social shares must point at the campaign's own page: its og: tags make the preview card -->
+        <p class="campaign-share"><a href="adopt-a-puffin.html">Share this campaign &rarr;</a></p>
       </div>
       <!-- Loaded in an iframe because the IG embed uses a fixed #ig-widget id and a global
            window.igSettings; a second copy on this page would collide with the endowment widget. -->

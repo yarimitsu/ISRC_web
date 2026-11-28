@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+  FUNDRAISING CAMPAIGN PAGE: one page per campaign, so each has its own social preview.
+  Social sites build the preview card from THIS page's og:/twitter: tags; a #fragment on
+  donations.html would show the generic donations preview instead.
+
+  To make a new campaign from this file, change:
+    1. <title>, meta description, canonical, og:url (all use the campaign's own URL)
+    2. og:title / og:description / twitter:title / twitter:description
+    3. og:image (+ width/height) / twitter:image: absolute URL, 1200x630, well under 8 MB
+    4. Page copy in the hero and .campaign card
+    5. iframe src: a new <campaign>-widget.html holding that campaign's Infinite Giving appId
+    6. Share links in .share-bar: encoded URL and share text are hard-coded (no JS needed)
+  Then add the page to sitemap.xml and link it from its card on donations.html.
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adopt a Puffin | Middleton Island Fundraising Initiative | ISRC</title>
+<meta name="description" content="Give a tufted puffin a name and follow its season on Middleton Island, Alaska. Adoption donations support nest monitoring, banding, and diet sampling.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://isrcmiddleton.org/adopt-a-puffin.html">
+<meta property="og:site_name" content="ISRC Middleton">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Adopt a Puffin on Middleton Island">
+<meta property="og:description" content="Give a tufted puffin a name and follow its season on Middleton Island, Alaska. Your adoption supports nest monitoring, banding, and diet sampling.">
+<meta property="og:url" content="https://isrcmiddleton.org/adopt-a-puffin.html">
+<meta property="og:image" content="https://isrcmiddleton.org/media/tufted-puffin-fireweed-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A tufted puffin among fireweed on Middleton Island">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Adopt a Puffin on Middleton Island">
+<meta name="twitter:description" content="Give a tufted puffin a name and follow its season on Middleton Island, Alaska. Your adoption supports nest monitoring, banding, and diet sampling.">
+<meta name="twitter:image" content="https://isrcmiddleton.org/media/tufted-puffin-fireweed-share.jpg">
+<meta name="twitter:image:alt" content="A tufted puffin among fireweed on Middleton Island">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a2a2e;
+    --sea-deep: #1e3a3f;
+    --sea-mid: #2d5a5e;
+    --sea-light: #4a8a8e;
+    --foam: #c8ddd5;
+    --sand: #e8dfd0;
+    --warm-white: #f5f2ec;
+    --gull-white: #faf9f6;
+    --accent: #c47a3a;
+    --accent-warm: #d4944e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    color: var(--ink);
+    background: var(--gull-white);
+    line-height: 1.7;
+  }
+
+  /* === NAVIGATION (same as donations.html) === */
+  .site-header {
+    background: var(--sea-deep);
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+  .site-header .header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .site-header .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 1.4rem;
+    color: white;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+  .site-header nav ul { display: flex; gap: 2rem; list-style: none; align-items: center; }
+  .site-header nav a {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+  .site-header nav a:hover { color: white; }
+  .site-header .nav-donate {
+    background: var(--accent);
+    color: white;
+    padding: 0.4rem 1rem;
+    border-radius: 3px;
+  }
+
+  /* === HERO === */
+  .campaign-hero {
+    background: linear-gradient(135deg, var(--sea-deep), var(--sea-mid));
+    color: white;
+    text-align: center;
+    padding: 4rem 2rem 6rem;
+  }
+  .campaign-hero .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--accent-warm);
+    margin-bottom: 0.75rem;
+  }
+  .campaign-hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: clamp(2.4rem, 6vw, 3.6rem);
+    line-height: 1.1;
+  }
+
+  /* === CAMPAIGN CARD (styles match donations.html .campaign) === */
+  .campaign {
+    max-width: 1000px;
+    margin: -3.5rem auto 0;   /* overlap the hero slightly */
+    background: var(--warm-white);
+    border: 1px solid var(--sand);
+    border-top: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 2.5rem;
+    position: relative;
+  }
+  .campaign-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .campaign-image {
+    display: block;
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(26, 42, 46, 0.1);
+    object-position: 62% 60%;  /* puffin sits right of and below centre: keep it in the crop */
+  }
+  .image-caption {
+    font-size: 0.85rem;
+    color: var(--sea-light);
+    font-style: italic;
+    margin-top: 0.5rem;
+  }
+  .campaign-text p:not(.image-caption) {
+    font-size: 0.95rem;
+    color: #4a5a5e;
+    margin-top: 1rem;
+  }
+
+  .security-note {
+    margin-top: 1.5rem;
+    font-size: 0.78rem;
+    color: #9aaa9e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+  }
+  .security-note svg { width: 14px; height: 14px; stroke: #9aaa9e; }
+
+  /* === SHARE BAR === */
+  .share {
+    max-width: 1000px;
+    margin: 3rem auto 0;
+    padding: 0 2rem;
+    text-align: center;
+  }
+  .share h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 1.8rem;
+    color: var(--sea-deep);
+  }
+  .share > p { color: #4a5a5e; margin: 0.25rem 0 1.25rem; }
+  .share-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    list-style: none;
+  }
+  .share-bar a, .share-bar button {
+    display: inline-block;
+    font: 500 0.88rem 'Outfit', sans-serif;
+    color: var(--sea-deep);
+    background: white;
+    border: 1px solid var(--foam);
+    border-radius: 999px;
+    padding: 0.5rem 1.1rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .share-bar a:hover, .share-bar button:hover { border-color: var(--accent); color: var(--accent); }
+  .share-bar .share-native { background: var(--accent); border-color: var(--accent); color: white; }
+  .share-bar .share-native:hover { background: var(--accent-warm); color: white; }
+  .share-status { min-height: 1.5em; font-size: 0.85rem; color: var(--sea-light); margin-top: 0.5rem; }
+
+  .more-ways {
+    text-align: center;
+    padding: 2.5rem 2rem 4rem;
+    font-size: 0.95rem;
+    color: #4a5a5e;
+  }
+  .more-ways a { color: var(--sea-mid); font-weight: 500; }
+  .more-ways a:hover { color: var(--accent); }
+
+  /* === FOOTER (same as donations.html) === */
+  footer {
+    background: var(--sea-deep);
+    color: rgba(200, 221, 213, 0.6);
+    padding: 3rem 2rem;
+    text-align: center;
+    font-size: 0.82rem;
+  }
+  footer a { color: var(--foam); text-decoration: none; }
+  footer a:hover { color: white; }
+  .footer-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: 1.1rem;
+    color: var(--foam);
+    margin-bottom: 0.5rem;
+  }
+  .footer-links { margin: 1rem 0; display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; }
+  .footer-links a { font-size: 0.8rem; letter-spacing: 0.06em; }
+
+  @media (max-width: 768px) {
+    .site-header .header-content { flex-direction: column; gap: 1rem; }
+    .site-header nav ul { flex-wrap: wrap; justify-content: center; gap: 1rem; }
+    .campaign { padding: 1.5rem; margin: -3.5rem 1rem 0; }
+    .campaign-body { grid-template-columns: 1fr; gap: 2rem; }
+    .campaign-image { height: 240px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAVIGATION ===== -->
+<header class="site-header">
+  <div class="header-content">
+    <a href="index.html" class="logo">Middleton Island</a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="research-products.html">Research Products</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="donations.html" class="nav-donate">Donate</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== HERO ===== -->
+  <section class="campaign-hero">
+    <p class="eyebrow">Fundraising Initiative</p>
+    <h1>Adopt a Puffin</h1>
+  </section>
+
+  <!-- ===== CAMPAIGN (copy matches the Adopt a Puffin card on donations.html) ===== -->
+  <section class="campaign" aria-label="Adopt a Puffin donation">
+    <div class="campaign-body">
+      <div class="campaign-text">
+        <!-- Web copy of media/DSC_7479.JPG (14 MB original; too large to serve) -->
+        <img src="media/tufted-puffin-fireweed.jpg" alt="A tufted puffin among fireweed on Middleton Island" class="campaign-image" width="1600" height="1067">
+        <p class="image-caption">A tufted puffin among fireweed on Middleton Island</p>
+        <p>These iconic seabirds are one of the key species studied at Middleton Island. Your donation helps support long-term monitoring that tracks how climate change affects seabird breeding success, forage fish trends, and marine ecosystem health.</p>
+        <p>Give a tufted puffin a name and follow its season on Middleton Island. Your adoption donation directly supports nest monitoring, banding, and diet sampling for one breeding pair. You'll receive a certificate of adoption and a seasonal field update from our researchers. Minimum suggested donation: $150</p>
+      </div>
+      <!-- The widget lives in its own file so the Infinite Giving appId is defined in one place
+           (also used by donations.html). Not lazy-loaded: the form is this page's main content. -->
+      <iframe id="puffin-widget-frame" src="adopt-a-puffin-widget.html" title="Adopt a Puffin donation form" style="display: block; width: 100%; height: 600px; border: 0; background: transparent;"></iframe>
+    </div>
+    <p class="security-note">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"/>
+      </svg>
+      Secure, encrypted donation processing powered by Stripe
+    </p>
+  </section>
+
+  <!-- ===== SHARE =====
+       Plain links with the canonical URL hard-coded and percent-encoded: they work without
+       JavaScript, load no third-party scripts, and never share a local file:// address.
+       Instagram has no web share link; the native share button covers it on phones. -->
+  <section class="share">
+    <h2>Help Spread the Word</h2>
+    <p>Share this campaign with friends, family, and fellow seabird enthusiasts.</p>
+    <ul class="share-bar">
+      <li><button type="button" class="share-native" id="share-native" hidden>Share&hellip;</button></li>
+      <li><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fisrcmiddleton.org%2Fadopt-a-puffin.html" target="_blank" rel="noopener">Facebook</a></li>
+      <li><a href="https://x.com/intent/tweet?url=https%3A%2F%2Fisrcmiddleton.org%2Fadopt-a-puffin.html&amp;text=Adopt%20a%20tufted%20puffin%20on%20Middleton%20Island%2C%20Alaska%2C%20and%20support%20long-term%20seabird%20research%20in%20the%20Gulf%20of%20Alaska." target="_blank" rel="noopener">X</a></li>
+      <li><a href="https://bsky.app/intent/compose?text=Adopt%20a%20tufted%20puffin%20on%20Middleton%20Island%2C%20Alaska%2C%20and%20support%20long-term%20seabird%20research%20in%20the%20Gulf%20of%20Alaska.%20https%3A%2F%2Fisrcmiddleton.org%2Fadopt-a-puffin.html" target="_blank" rel="noopener">Bluesky</a></li>
+      <li><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fisrcmiddleton.org%2Fadopt-a-puffin.html" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="mailto:?subject=Adopt%20a%20Puffin%20on%20Middleton%20Island&amp;body=Adopt%20a%20tufted%20puffin%20on%20Middleton%20Island%2C%20Alaska%2C%20and%20support%20long-term%20seabird%20research%20in%20the%20Gulf%20of%20Alaska.%0A%0Ahttps%3A%2F%2Fisrcmiddleton.org%2Fadopt-a-puffin.html">Email</a></li>
+      <li><button type="button" id="share-copy" data-url="https://isrcmiddleton.org/adopt-a-puffin.html" hidden>Copy link</button></li>
+    </ul>
+    <p class="share-status" id="share-status" aria-live="polite"></p>
+  </section>
+
+  <p class="more-ways">Prefer to give another way? <a href="donations.html#donate">See all ways to support Middleton Island</a>.</p>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-name">Institute for Seabird Research &amp; Conservation</div>
+  <p>Middleton Island Marine Biological Station</p>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="research.html">Research</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="research-products.html">Research Products</a>
+    <a href="contact.html">Contact</a>
+    <a href="donations.html">Donate</a>
+  </div>
+  <p style="margin-top: 1rem;">&copy; 2026 ISRC</p>
+</footer>
+
+<script>
+  // Share URL comes from the button's data attribute, not window.location, so a local
+  // preview or a URL with tracking parameters never gets shared.
+  const copyBtn = document.getElementById('share-copy');
+  const nativeBtn = document.getElementById('share-native');
+  const status = document.getElementById('share-status');
+  const shareUrl = copyBtn.dataset.url;
+
+  // Clipboard API needs HTTPS; hide the button where it is unavailable.
+  if (navigator.clipboard && window.isSecureContext) {
+    copyBtn.hidden = false;
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(shareUrl)
+        .then(() => { status.textContent = 'Link copied.'; })
+        .catch(() => { status.textContent = 'Could not copy. The link is ' + shareUrl; });
+    });
+  }
+
+  // Native share sheet (mostly phones): reaches Instagram, Messages, WhatsApp, etc.
+  if (navigator.share) {
+    nativeBtn.hidden = false;
+    nativeBtn.addEventListener('click', () => {
+      navigator.share({
+        title: 'Adopt a Puffin on Middleton Island',
+        text: 'Adopt a tufted puffin on Middleton Island, Alaska, and support long-term seabird research in the Gulf of Alaska.',
+        url: shareUrl
+      }).catch(() => {}); // user closed the sheet: nothing to report
+    });
+  }
+
+  // Size the widget iframe to its content (same approach as donations.html). The widget
+  // renders async and changes height between steps, so observe rather than measure once.
+  // Opened from file:// the frame cannot be read and stays at the 600px fallback; expected.
+  const puffinFrame = document.getElementById('puffin-widget-frame');
+  if (puffinFrame && 'ResizeObserver' in window) {
+    const attachPuffinResize = () => {
+      let doc;
+      try { doc = puffinFrame.contentDocument; } catch (e) { return; }
+      if (!doc || !doc.body) return;
+      // Measure body, not documentElement, so the frame can shrink as well as grow.
+      const fit = () => {
+        const h = Math.ceil(doc.body.getBoundingClientRect().height);
+        if (h > 0) puffinFrame.style.height = h + 'px';
+      };
+      new ResizeObserver(fit).observe(doc.body);
+      fit();
+    };
+    puffinFrame.addEventListener('load', attachPuffinResize);
+    // Not lazy-loaded, so a cached frame may finish loading before this script runs.
+    try {
+      if (puffinFrame.contentDocument && puffinFrame.contentDocument.readyState === 'complete') attachPuffinResize();
+    } catch (e) { /* cross-origin/file://: keep fallback height */ }
+  }
+</script>
+
+</body>
+</html>
