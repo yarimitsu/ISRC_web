@@ -186,6 +186,18 @@
     text-align: justify;
   }
 
+  /* PDF library note; '.section p' selector needed to override justify */
+  .section p.pdf-note {
+    background: var(--warm-white);
+    border-left: 3px solid var(--accent);
+    padding: 0.9rem 1.25rem;
+    font-size: 0.95rem;
+    color: var(--ink);
+    text-align: left;
+  }
+  .pdf-note a { color: var(--sea-mid); font-weight: 500; text-underline-offset: 2px; }
+  .pdf-note a:hover { color: var(--accent); }
+
   /* Research areas grid */
   .research-grid {
     display: grid;
@@ -514,7 +526,7 @@
         <li><a href="about.html">About</a></li>
         <li><a href="research.html" class="active">Research</a></li>
         <li><a href="gallery.html">Gallery</a></li>
-        <li><a href="research-products.html" class="active">Research Products</a></li>
+        <li><a href="research-products.html">Research Products</a></li>
         <li><a href="contact.html">Contact</a></li>
         <li><a href="donations.html" style="background: var(--accent); color: white; padding: 0.5rem 1rem; border-radius: 3px;">Donate</a></li>
       </ul>
@@ -533,6 +545,8 @@
       <p>Marine biology at the Middleton station extends a legacy of intensive research and monitoring by the U.S. Fish and Wildlife Service and U.S. Geological Survey from 1974 through 2012, channels the expertise of collaborating scientists from multiple universities, and yields time series directly relevant to climate change interpretation and prediction.</p>
 
       <p>Research at the station has long set a high standard for innovation, collaboration, and productivity. Since 1984 it has been a prime venue for career development among undergraduates, graduate students, and young professionals.</p>
+
+      <p class="pdf-note">PDFs of recent papers are available on request: <a href="https://drive.google.com/drive/folders/1MJsVKA64I4u70FQO9L-obeZpbk9J_brV?usp=sharing" target="_blank" rel="noopener">Request access to the PDF library</a>. No Google account? Contact us at <a href="mailto:info@isrcmiddleton.org">info@isrcmiddleton.org</a>.</p>
 
       <div class="stats-highlight">
         <div class="stat">
@@ -692,6 +706,7 @@
       <a href="about.html">About</a>
       <a href="research.html">Research</a>
       <a href="gallery.html">Gallery</a>
+      <a href="research-products.html">Research Products</a>
       <a href="contact.html">Contact</a>
       <a href="donations.html">Donate</a>
     </div>
