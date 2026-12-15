@@ -586,6 +586,31 @@
     cursor: pointer;
   }
 
+  /* Expanded view: video and controls fill the window together, in either orientation */
+  .video-figure.is-expanded {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    margin: 0;
+    background: #111;
+    display: flex;
+    flex-direction: column;
+    padding: 0.75rem;
+  }
+  .video-figure.is-expanded video {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: contain;
+    border-radius: 0;
+    box-shadow: none;
+    background: #111;
+  }
+  .video-figure.is-expanded .video-controls { margin-top: 0.5rem; }
+  .video-figure.is-expanded figcaption { display: none; }
+
   /* '.section' prefix needed to override justify on .section p */
   .section .video-figure figcaption {
     font-size: 0.9rem;
@@ -755,7 +780,7 @@
         <div class="video-controls" hidden>
           <button type="button" class="vc-play" aria-label="Play video"></button>
           <input type="range" class="vc-seek" min="0" max="1000" step="1" value="0" aria-label="Move through the season">
-          <button type="button" class="vc-full" aria-label="Full screen">
+          <button type="button" class="vc-full" aria-label="Expand video">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
           </button>
         </div>
@@ -842,10 +867,22 @@
   });
   seek.addEventListener('change', () => { dragging = false; });
 
-  // iPhone Safari only supports full screen on the video element through webkitEnterFullscreen
-  fullBtn.addEventListener('click', () => {
-    if (video.requestFullscreen) video.requestFullscreen().catch(() => {});
-    else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+  // Page-drawn expanded view, not the Fullscreen API: on iPhone, full screen takes only the
+  // <video> element and leaves these controls behind
+  const figure = video.closest('figure');
+  const fullIcons = {
+    expand: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
+    collapse: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>'
+  };
+  const setExpanded = (on) => {
+    figure.classList.toggle('is-expanded', on);
+    document.documentElement.style.overflow = on ? 'hidden' : '';   // stop the page scrolling behind it
+    fullBtn.innerHTML = on ? fullIcons.collapse : fullIcons.expand;
+    fullBtn.setAttribute('aria-label', on ? 'Exit expanded video' : 'Expand video');
+  };
+  fullBtn.addEventListener('click', () => setExpanded(!figure.classList.contains('is-expanded')));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && figure.classList.contains('is-expanded')) setExpanded(false);
   });
 
   syncButton();
