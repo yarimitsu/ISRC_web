@@ -9,6 +9,7 @@ Static HTML website for the [Institute for Seabird Research and Conservation](ht
 | `index.html` | Homepage with stats, team, and research highlights |
 | `about.html` | Island history, location, timeline, and FAQ |
 | `research.html` | Research areas, news, and scientific timeline |
+| `preyscapes.html` | Seabird tracking and diet: 2026 BLKI tracks/diet video, Depot et al. 2026, interactive prey maps |
 | `gallery.html` | Photo gallery (People, Island, Research) with lightbox |
 | `contact.html` | Contact information and collaboration inquiries |
 | `donations.html` | Donations page with Infinite Giving widget |

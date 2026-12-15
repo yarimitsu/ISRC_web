@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Preyscapes: Seabird Tracking and Diet at Middleton Island | ISRC</title>
+<meta name="description" content="Combining long-term seabird diet observations with GPS tracking at Middleton Island to map when and where forage fish are available to predators in the Gulf of Alaska.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://isrcmiddleton.org/preyscapes.html">
+<meta property="og:site_name" content="ISRC Middleton">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Preyscapes: Seabird Tracking and Diet at Middleton Island">
+<meta property="og:description" content="Combining long-term seabird diet observations with GPS tracking to map when and where forage fish are available to predators in the Gulf of Alaska.">
+<meta property="og:url" content="https://isrcmiddleton.org/preyscapes.html">
+<meta property="og:image" content="https://isrcmiddleton.org/media/BLKI_2026_tracks_diet_poster.jpg">
+<meta property="og:image:alt" content="Map of black-legged kittiwake GPS tracks from Middleton Island with a weekly diet composition chart">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Preyscapes: Seabird Tracking and Diet at Middleton Island">
+<meta name="twitter:description" content="Combining long-term seabird diet observations with GPS tracking to map when and where forage fish are available to predators in the Gulf of Alaska.">
+<meta name="twitter:image" content="https://isrcmiddleton.org/media/BLKI_2026_tracks_diet_poster.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://isrcmiddleton.org/#organization",
+      "name": "Institute for Seabird Research and Conservation",
+      "alternateName": "ISRC",
+      "url": "https://isrcmiddleton.org/",
+      "logo": "https://isrcmiddleton.org/media/ISRC.jpg",
+      "email": "shatch.isrc@gmail.com",
+      "telephone": "+1-907-301-6352",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "12850 Mountain Place",
+        "addressLocality": "Anchorage",
+        "addressRegion": "AK",
+        "postalCode": "99516",
+        "addressCountry": "US"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://isrcmiddleton.org/preyscapes.html#webpage",
+      "url": "https://isrcmiddleton.org/preyscapes.html",
+      "name": "Preyscapes: Seabird Tracking and Diet at Middleton Island",
+      "description": "Combining long-term seabird diet observations with GPS tracking at Middleton Island to map when and where forage fish are available to predators in the Gulf of Alaska.",
+      "about": {
+        "@id": "https://isrcmiddleton.org/#organization"
+      },
+      "dateModified": "2026-12-14",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://isrcmiddleton.org/media/BLKI_2026_tracks_diet_poster.jpg"
+      },
+      "citation": { "@id": "https://doi.org/10.3354/meps15371" }
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://doi.org/10.3354/meps15371",
+      "headline": "Coupling diet and foraging behavior of a surface-feeding seabird to map prey spatial distribution in the Gulf of Alaska",
+      "author": [
+        { "@type": "Person", "name": "K.M. Depot" },
+        { "@type": "Person", "name": "S. Whelan" },
+        { "@type": "Person", "name": "M.L. Arimitsu" },
+        { "@type": "Person", "name": "G.V. Clucas" },
+        { "@type": "Person", "name": "K.H. Elliott" }
+      ],
+      "isPartOf": { "@type": "Periodical", "name": "Marine Ecology Progress Series" },
+      "creativeWorkStatus": "In press",
+      "url": "https://doi.org/10.3354/meps15371"
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Black-legged kittiwake GPS tracks and diet, Middleton Island, 2026",
+      "description": "Preliminary 2026 results: GPS foraging tracks of black-legged kittiwakes breeding on Middleton Island, 17 April to 6 August 2026, colored by prey type (relative occurrence) and binned at weekly intervals.",
+      "thumbnailUrl": "https://isrcmiddleton.org/media/BLKI_2026_tracks_diet_poster.jpg",
+      "contentUrl": "https://isrcmiddleton.org/media/BLKI_2026_tracks_diet.mp4",
+      "uploadDate": "2026-12-14",
+      "duration": "PT15S"
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a2a2e;
+    --sea-deep: #1e3a3f;
+    --sea-mid: #2d5a5e;
+    --sea-light: #4a8a8e;
+    --foam: #c8ddd5;
+    --sand: #e8dfd0;
+    --warm-white: #f5f2ec;
+    --gull-white: #faf9f6;
+    --accent: #c47a3a;
+    --accent-warm: #d4944e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    color: var(--ink);
+    background: var(--gull-white);
+    line-height: 1.7;
+  }
+
+  /* Header/Navigation */
+  header {
+    background: var(--gull-white);
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 10px rgba(26, 42, 46, 0.08);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+  }
+
+  .header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 1.5rem;
+    color: var(--sea-deep);
+    text-decoration: none;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+  }
+
+  nav a {
+    text-decoration: none;
+    color: var(--sea-mid);
+    font-weight: 400;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+    transition: color 0.3s ease;
+  }
+
+  nav a:hover, nav a.active { color: var(--accent); }
+
+  /* Main content */
+  main { margin-top: 80px; }
+
+  .page-header {
+    background: linear-gradient(135deg, var(--sea-deep) 0%, var(--sea-mid) 100%);
+    color: white;
+    padding: 4rem 2rem;
+    text-align: center;
+  }
+
+  .page-header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    margin-bottom: 1rem;
+  }
+
+  .page-header p {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .section {
+    padding: 4rem 2rem;
+  }
+
+  .section-content {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: 2.2rem;
+    color: var(--sea-deep);
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+
+  .section-eyebrow {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--sea-light);
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+
+  .section p {
+    color: #4a5a5e;
+    margin-bottom: 1.5rem;
+    text-align: justify;
+  }
+
+  /* PDF library note; '.section p' selector needed to override justify */
+  .section p.pdf-note {
+    background: var(--warm-white);
+    border-left: 3px solid var(--accent);
+    padding: 0.9rem 1.25rem;
+    font-size: 0.95rem;
+    color: var(--ink);
+    text-align: left;
+  }
+  .pdf-note a { color: var(--sea-mid); font-weight: 500; text-underline-offset: 2px; }
+  .pdf-note a:hover { color: var(--accent); }
+
+  /* Research areas grid */
+  .research-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+    margin: 3rem 0;
+  }
+
+  .research-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(26, 42, 46, 0.06);
+    border-top: 3px solid var(--sea-light);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .research-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(26, 42, 46, 0.1);
+  }
+
+  .research-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    color: var(--sea-deep);
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+  }
+
+  .research-card p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    text-align: left;
+  }
+
+  /* Timeline */
+  .timeline-section {
+    background: var(--warm-white);
+  }
+
+  .timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 3rem auto 0;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--foam);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+    padding-left: 120px;
+  }
+
+  .timeline-year {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100px;
+    background: var(--sea-deep);
+    color: white;
+    text-align: center;
+    padding: 0.5rem;
+    border-radius: 4px;
+    font-weight: 500;
+    font-size: 0.9rem;
+  }
+
+  .timeline-content h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    color: var(--sea-deep);
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-content p {
+    font-size: 0.9rem;
+    text-align: left;
+  }
+
+  /* Student testimonials */
+  .testimonials {
+    background: white;
+    border-radius: 8px;
+    padding: 3rem;
+    box-shadow: 0 4px 20px rgba(26, 42, 46, 0.06);
+    margin: 2rem 0;
+  }
+
+  .testimonial {
+    margin-bottom: 2.5rem;
+    padding: 1.5rem;
+    background: var(--warm-white);
+    border-radius: 6px;
+    border-left: 4px solid var(--sea-light);
+  }
+
+  .testimonial:last-child {
+    margin-bottom: 0;
+  }
+
+  .testimonial-text {
+    font-style: italic;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #4a5a5e;
+    margin-bottom: 1rem;
+  }
+
+  .testimonial-author {
+    font-weight: 500;
+    color: var(--sea-deep);
+    font-size: 0.9rem;
+  }
+
+  .testimonial-affiliation {
+    font-size: 0.85rem;
+    color: var(--sea-light);
+  }
+
+  /* Stats highlight */
+  .stats-highlight {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 2rem;
+    background: var(--sea-deep);
+    color: white;
+    padding: 3rem 2rem;
+    border-radius: 8px;
+    margin: 3rem 0;
+    text-align: center;
+  }
+
+  .stats-highlight .stat {
+    padding: 1rem;
+  }
+
+  .stats-highlight .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 2.2rem;
+    color: var(--foam);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .stats-highlight .stat-label {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.8);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* CTA section */
+  .cta-section {
+    text-align: center;
+    background: white;
+    padding: 3rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(26, 42, 46, 0.06);
+  }
+
+  .cta-section h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    color: var(--sea-deep);
+    margin-bottom: 1rem;
+    font-size: 1.6rem;
+  }
+
+  .cta-section p {
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+
+  .cta-button {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+    margin: 0 0.5rem;
+  }
+
+  .cta-button:hover {
+    background: var(--accent-warm);
+    transform: translateY(-2px);
+  }
+
+  .cta-button.secondary {
+    background: transparent;
+    border: 2px solid var(--sea-mid);
+    color: var(--sea-deep);
+  }
+
+  .cta-button.secondary:hover {
+    background: var(--sea-mid);
+    color: white;
+  }
+
+  /* Footer */
+  footer {
+    background: var(--sea-deep);
+    color: rgba(200, 221, 213, 0.8);
+    padding: 3rem 2rem 2rem;
+    text-align: center;
+  }
+
+  .footer-content {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .footer-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: 1.3rem;
+    color: var(--foam);
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-links {
+    margin: 2rem 0;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-links a {
+    color: var(--foam);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+  }
+
+  .footer-links a:hover { color: white; }
+
+  .footer-contact {
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(200, 221, 213, 0.2);
+    padding-top: 2rem;
+  }
+
+  .footer-contact a {
+    color: var(--foam);
+    text-decoration: none;
+  }
+
+  /* Mobile responsiveness */
+  @media (max-width: 768px) {
+    .header-content {
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    nav ul {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    main { margin-top: 120px; }
+
+    .research-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .timeline-item {
+      padding-left: 0;
+      text-align: center;
+    }
+
+    .timeline::before { display: none; }
+
+    .timeline-year {
+      position: relative;
+      width: auto;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+
+    .stats-highlight {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-links {
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .cta-button {
+      display: block;
+      margin: 0.5rem 0;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .stats-highlight {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Preyscapes page: tracking/diet video */
+  .video-figure {
+    margin: 2rem 0 0;
+  }
+
+  .video-figure video {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    display: block;
+    border-radius: 8px;
+    background: #1b1b1b;
+    box-shadow: 0 4px 20px rgba(26, 42, 46, 0.12);
+  }
+
+  /* '.section' prefix needed to override justify on .section p */
+  .section .video-figure figcaption {
+    font-size: 0.9rem;
+    color: #4a5a5e;
+    line-height: 1.6;
+    margin-top: 1rem;
+    text-align: left;
+  }
+
+  .video-figure figcaption a { color: var(--sea-mid); font-weight: 500; text-underline-offset: 2px; }
+  .video-figure figcaption a:hover { color: var(--accent); }
+
+  /* Publication citation; '.section p' selector needed to override justify */
+  .section p.citation {
+    background: var(--warm-white);
+    border-left: 3px solid var(--sea-light);
+    padding: 1rem 1.25rem;
+    font-size: 0.95rem;
+    color: var(--ink);
+    text-align: left;
+  }
+  .citation a { color: var(--sea-mid); font-weight: 500; text-underline-offset: 2px; }
+  .citation a:hover { color: var(--accent); }
+
+  /* In-text links (e.g., the Depot et al. citation) match the site palette, not browser blue */
+  .section-content > p a { color: var(--sea-mid); font-weight: 500; text-underline-offset: 2px; }
+  .section-content > p a:hover { color: var(--accent); }
+
+  .alt-section { background: var(--warm-white); }
+
+  /* Question headings: left-aligned so each reads as a heading for the answer below it */
+  .qa h2 {
+    text-align: left;
+    font-size: 1.9rem;
+    margin: 3rem 0 1rem;
+  }
+  .qa h2:first-child { margin-top: 0; }
+
+  .section p.updated {
+    font-size: 0.85rem;
+    color: var(--sea-light);
+    margin-top: 3rem;
+    text-align: left;
+  }
+
+  /* Highlight card (same styles as index.html Research Highlights) */
+  .highlight-card {
+    background: white;
+    border: 1px solid var(--sand);
+    border-radius: 8px;
+    padding: 2rem;
+    max-width: 600px;
+    margin: 2rem auto;
+    box-shadow: 0 4px 20px rgba(26, 42, 46, 0.06);
+  }
+
+  .highlight-image {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    margin-bottom: 1.25rem;
+    display: block;
+  }
+
+  .highlight-source {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--sea-light);
+    margin-bottom: 0.5rem;
+  }
+
+  .highlight-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--sea-deep);
+    margin-bottom: 1rem;
+    line-height: 1.3;
+  }
+
+  .highlight-card h3 a { color: inherit; text-decoration: none; transition: color 0.3s ease; }
+  .highlight-card h3 a:hover { color: var(--accent); }
+
+  .section p.highlight-excerpt {
+    font-size: 0.95rem;
+    color: #4a5a5e;
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+    text-align: left;
+  }
+
+  .highlight-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    transition: color 0.3s ease;
+  }
+  .highlight-link:hover { color: var(--accent-warm); }
+  .highlight-link svg { width: 14px; height: 14px; flex-shrink: 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-content">
+    <a href="index.html" class="logo">Middleton Island</a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="research.html" class="active">Research</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="research-products.html">Research Products</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="donations.html" style="background: var(--accent); color: white; padding: 0.5rem 1rem; border-radius: 3px;">Donate</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-header">
+    <h1>Preyscapes</h1>
+    <p>Mapping when and where forage fish become available to seabirds in the Gulf of Alaska.</p>
+  </section>
+
+  <section class="section qa">
+    <div class="section-content">
+      <h2>Why are we studying seabird foraging behavior and diets?</h2>
+      <p>Seabirds reveal when and where forage fish are available to predators in the Gulf of Alaska. Seabirds are among the first to respond to changing ecosystem health and fish stocks. Their diverse diets provide insights into the abundance and availability of forage fish. Climate events such as marine heatwaves or El Niño events may affect forage fish with potentially widespread ecological and economic consequences, but we know little about when and where prey become available to predators in the Gulf of Alaska.</p>
+
+      <p>We will use seabirds breeding at Middleton Island to help fill this gap. Middleton Island lies about 60 miles off the coast in the north-central Gulf of Alaska, and seabird research and monitoring there date to 1978. By combining long-term diet observations with GPS tracking we are learning how much food birds obtain relative to their foraging effort and how food availability affects breeding success. We are developing maps called preyscapes that document when and where prey are accessible.</p>
+
+      <h2>What is a preyscape?</h2>
+      <p>A preyscape is a map of when and where prey are accessible to predators. We build preyscapes for the Gulf of Alaska by linking the prey that black-legged kittiwakes (<em>Rissa tridactyla</em>) breeding on Middleton Island bring back to the colony with the places GPS tags show they foraged (<a href="#publication">Depot et al. 2026</a>).</p>
+
+      <h2>What does the 2026 tracking video show?</h2>
+      <p>The video shows preliminary results from the 2026 breeding season: kittiwake foraging tracks colored by prey type (relative occurrence), binned at weekly intervals. Myctophids (lanternfish) dominate at times of the season when the kittiwakes are foraging mainly offshore, over the deep slope waters, while shelf-associated forage fishes like Pacific herring and Pacific capelin are captured over shallower waters toward the coast.</p>
+
+      <figure class="video-figure">
+        <video controls muted loop playsinline preload="metadata" poster="media/BLKI_2026_tracks_diet_poster.jpg" aria-describedby="video-caption">
+          <source src="media/BLKI_2026_tracks_diet.mp4" type="video/mp4">
+          Your browser cannot play this video. <a href="media/BLKI_2026_tracks_diet.mp4">Download the video (MP4, 0.4 MB)</a>.
+        </video>
+        <figcaption id="video-caption">Preliminary results, 2026. GPS foraging tracks of black-legged kittiwakes breeding on Middleton Island, 17 April to 6 August 2026, colored by prey type (relative occurrence) and binned at weekly intervals. Background shading shows continental shelf (&lt;200 m), shelf break (200&ndash;500 m), slope (500&ndash;2000 m), and deep water (&gt;2000 m). The bar chart shows the relative occurrence of each prey type by week; the highlighted bar is the current week. <a href="media/BLKI_2026_tracks_diet.mp4">Open the video file</a>.</figcaption>
+      </figure>
+
+      <h2>How will these results be used?</h2>
+      <p>We are using these data to better understand how changing availability of prey species affects kittiwake breeding success.</p>
+
+      <p class="updated">Last updated: 14 December 2026</p>
+    </div>
+  </section>
+
+  <section class="section alt-section" id="publication">
+    <div class="section-content">
+      <p class="section-eyebrow">Publication</p>
+      <h2>How do we map prey from seabird diets?</h2>
+      <p>We pair where kittiwakes forage with what they catch. Depot et al. (2026) used GPS tags and Residence in Space and Time models to determine where and when kittiwakes from Middleton Island foraged, and collected prey samples from the same GPS-tracked birds: 195 regurgitates in 2013&ndash;2024, identified visually, and 160 fecal samples in 2023&ndash;2024, analyzed with DNA metabarcoding.</p>
+      <p class="citation">Depot, K.M., S. Whelan, M.L. Arimitsu, G.V. Clucas, and K.H. Elliott. 2026. Coupling diet and foraging behavior of a surface-feeding seabird to map prey spatial distribution in the Gulf of Alaska. <em>Marine Ecology Progress Series</em>. In press. doi: <a href="https://doi.org/10.3354/meps15371" target="_blank" rel="noopener">10.3354/meps15371</a></p>
+
+      <div class="highlight-card">
+        <p class="highlight-source">McGill University Masters Project</p>
+        <img src="media/Infographic.png" alt="Infographic from Delta Sound Connection 2026 showing seabirds as ocean detectives tracking forage fish communities" class="highlight-image">
+        <h3><a href="https://kdepot.shinyapps.io/preymaps/" target="_blank" rel="noopener">Interactive Prey Distribution Maps: Coupling Diet and Foraging Behavior</a></h3>
+        <p class="highlight-excerpt">Led by Katelyn Depot (McGill University), this interactive Shiny application maps spatial distribution of seabird prey by coupling diet analysis with foraging behavior data from Middleton Island. The tool provides dynamic visualization of how surface-feeding seabirds locate and exploit prey resources across the Gulf of Alaska. The featured infographic (above), also created by Katelyn Depot as part of her Masters project, appears in the Delta Sound Connection 2026 article "Seabirds as Ocean Detectives: Tracking Trends in Forage Fish Communities from Prince William Sound to the Shelf Break and Beyond."</p>
+        <a href="https://kdepot.shinyapps.io/preymaps/" target="_blank" rel="noopener" class="highlight-link">
+          Explore the interactive maps
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/>
+          </svg>
+        </a>
+        <a href="https://pwssc.org/wp-content/uploads/2026/04/Delta-Sound-Connection-2026-Web.pdf" target="_blank" rel="noopener" class="highlight-link">
+          Read the Delta Sound Connection 2026 feature
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-content">
+      <div class="cta-section">
+        <h3>Support Long-Term Seabird Research</h3>
+        <p>Decades of diet observations at Middleton Island make it possible to see how forage fish respond to a changing Gulf of Alaska.</p>
+        <a href="donations.html" class="cta-button">Support Research</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-name">Institute for Seabird Research & Conservation</div>
+    <p>Middleton Island Marine Biological Station</p>
+
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="research.html">Research</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="research-products.html">Research Products</a>
+      <a href="contact.html">Contact</a>
+      <a href="donations.html">Donate</a>
+    </div>
+
+    <div class="footer-contact">
+      <p>&copy; 2026 ISRC</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "cb82efca0e434dff8aeeed6f5e9403dc"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
