@@ -553,6 +553,37 @@
     border-radius: 8px;
     background: #1b1b1b;
     box-shadow: 0 4px 20px rgba(26, 42, 46, 0.12);
+    cursor: pointer;
+  }
+
+  /* Custom controls sit below the video; iOS draws its native controls on top of the frame */
+  .video-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.6rem;
+  }
+  .video-controls[hidden] { display: none; }
+  .video-controls button {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid var(--foam);
+    border-radius: 50%;
+    background: white;
+    color: var(--sea-deep);
+    cursor: pointer;
+  }
+  .video-controls button:hover { color: var(--accent); border-color: var(--accent); }
+  .video-controls button svg { width: 14px; height: 14px; }
+  .vc-seek {
+    flex: 1;
+    min-width: 0;
+    accent-color: var(--accent);
+    cursor: pointer;
   }
 
   /* '.section' prefix needed to override justify on .section p */
@@ -718,9 +749,16 @@
       <p>The video shows preliminary results from the 2026 breeding season: kittiwake foraging tracks colored by prey type, binned at weekly intervals. Myctophids (lanternfish) dominate diets when the kittiwakes were foraging offshore in spring, and forage fishes like Pacific herring and Pacific capelin were captured over the shelf and toward the coast in early June and early July.</p>
 
       <figure class="video-figure">
-        <video controls muted loop playsinline preload="metadata" poster="media/BLKI_2026_tracks_diet_poster.jpg" aria-describedby="video-caption">
+        <video id="tracks-video" controls muted loop playsinline preload="auto" poster="media/BLKI_2026_tracks_diet_poster.jpg" aria-describedby="video-caption">
           <source src="media/BLKI_2026_tracks_diet.mp4" type="video/mp4">
         </video>
+        <div class="video-controls" hidden>
+          <button type="button" class="vc-play" aria-label="Play video"></button>
+          <input type="range" class="vc-seek" min="0" max="1000" step="1" value="0" aria-label="Move through the season">
+          <button type="button" class="vc-full" aria-label="Full screen">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+          </button>
+        </div>
         <figcaption id="video-caption">GPS foraging tracks of black-legged kittiwakes breeding on Middleton Island, 17 April to 6 August 2026, colored by prey type (relative occurrence) and binned at weekly intervals. Background shading shows continental shelf (&lt;200 m), shelf break (200&ndash;500 m), slope (500&ndash;2000 m), and deep water (&gt;2000 m). The bar chart shows the relative occurrence of each prey type by week; the highlighted bar is the current week.</figcaption>
       </figure>
 
@@ -763,6 +801,56 @@
   </div>
 </footer>
 
+<script>
+(() => {
+  const video = document.getElementById('tracks-video');
+  const bar = document.querySelector('.video-controls');
+  if (!video || !bar) return;
+  const playBtn = bar.querySelector('.vc-play');
+  const seek = bar.querySelector('.vc-seek');
+  const fullBtn = bar.querySelector('.vc-full');
+  const icons = {
+    play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>'
+  };
+
+  video.removeAttribute('controls');
+  bar.hidden = false;
+
+  const syncButton = () => {
+    playBtn.innerHTML = video.paused ? icons.play : icons.pause;
+    playBtn.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video');
+  };
+  // play() returns a promise that rejects if the browser blocks playback; nothing to recover, so ignore it
+  const toggle = () => (video.paused ? video.play().catch(() => {}) : video.pause());
+
+  playBtn.addEventListener('click', toggle);
+  video.addEventListener('click', toggle);
+  video.addEventListener('play', syncButton);
+  video.addEventListener('pause', syncButton);
+
+  // Slider follows playback, except while someone is dragging it
+  let dragging = false;
+  video.addEventListener('timeupdate', () => {
+    if (!dragging && Number.isFinite(video.duration) && video.duration > 0) {
+      seek.value = Math.round((video.currentTime / video.duration) * 1000);
+    }
+  });
+  seek.addEventListener('input', () => {
+    dragging = true;
+    if (Number.isFinite(video.duration)) video.currentTime = (seek.value / 1000) * video.duration;
+  });
+  seek.addEventListener('change', () => { dragging = false; });
+
+  // iPhone Safari only supports full screen on the video element through webkitEnterFullscreen
+  fullBtn.addEventListener('click', () => {
+    if (video.requestFullscreen) video.requestFullscreen().catch(() => {});
+    else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+  });
+
+  syncButton();
+})();
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "cb82efca0e434dff8aeeed6f5e9403dc"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
